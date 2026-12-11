@@ -19,6 +19,7 @@ services:
       - "4000:4000"
     environment:
       PORT: "4000"
+      INCIDENT_INJECT_DUPLICATE_PARTICIPANT: ${INCIDENT_INJECT_DUPLICATE_PARTICIPANT:-0}
       SIM_SHARED_SECRET: ${SIM_SHARED_SECRET:-sim-secret}
       SIM_URL: http://simulator:4100
       CORS_ORIGIN: ${CORS_ORIGIN:-*}

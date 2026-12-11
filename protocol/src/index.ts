@@ -1,3 +1,4 @@
+
 export const ORG_ID = 'flytbase';
 
 export type FlightStatus = 'standby' | 'taking_off' | 'in_flight' | 'landing';
@@ -202,18 +203,66 @@ export const FAULT_KINDS: FaultKind[] = [
 
 export interface FaultRequest {
   kind: FaultKind;
-  /** Video faults only: one drone, or every drone when omitted. */
   deviceId?: string;
-  /** How long the fault stays active. Omitted = until cleared (kick is instantaneous). */
   seconds?: number;
-  /** socket-delay: milliseconds; socket-drop: percent 0..100; video-flicker: restart period in seconds. */
   value?: number;
 }
 
 export interface ActiveFault {
   kind: FaultKind;
   deviceId?: string;
-  /** Epoch ms when it clears itself, or null when it stays until cleared. */
   until: number | null;
   value?: number;
+}
+
+// Collaborative incident-room protocol.
+export const INCIDENT_EVENTS = {
+  JOIN: 'incident:join',
+  LEAVE: 'incident:leave',
+  MESSAGE: 'incident:message',
+  ANNOTATION: 'incident:annotation',
+  LOCATION: 'incident:location',
+  UPDATE: 'incident:update',
+} as const;
+
+export interface IncidentParticipant {
+  id: string;
+  name: string;
+  joinedAt: number;
+  latitude?: number;
+  longitude?: number;
+}
+
+export interface IncidentMessage {
+  id: string;
+  userId: string;
+  userName: string;
+  text: string;
+  createdAt: number;
+}
+
+export interface IncidentAnnotation {
+  id: string;
+  userId: string;
+  userName: string;
+  text: string;
+  latitude?: number;
+  longitude?: number;
+  createdAt: number;
+}
+
+export interface IncidentActivity {
+  id: string;
+  type: 'joined' | 'left' | 'message' | 'annotation';
+  userName: string;
+  text: string;
+  createdAt: number;
+}
+
+export interface IncidentSnapshot {
+  incidentId: string;
+  participants: IncidentParticipant[];
+  messages: IncidentMessage[];
+  annotations: IncidentAnnotation[];
+  activity: IncidentActivity[];
 }

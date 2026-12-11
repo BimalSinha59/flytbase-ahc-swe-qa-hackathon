@@ -1,3 +1,4 @@
+
 import { Suspense, lazy, useEffect } from 'react';
 import { DEVICES_TOPIC } from '@cockpit/protocol';
 import type { DeviceInfo } from '@cockpit/protocol';
@@ -11,6 +12,7 @@ import { DeviceList } from '../components/DeviceList';
 import { SocketBadge } from '../components/SocketBadge';
 import { TelemetryPanel } from '../components/TelemetryPanel';
 import { VideoTile } from '../components/VideoTile';
+import { IncidentRoom } from '../components/IncidentRoom';
 
 const CesiumMap = lazy(() => import('../components/CesiumMap').then((m) => ({ default: m.CesiumMap })));
 
@@ -50,6 +52,7 @@ export function CockpitPage() {
       <aside className="cockpit-left">
         <DeviceList />
         <TelemetryPanel />
+        <IncidentRoom />
       </aside>
       <main className="cockpit-map">
         <Suspense fallback={<div className="map-loading">Loading map…</div>}>

@@ -1,3 +1,4 @@
+
 import { io, type Socket } from 'socket.io-client';
 import { CLIENT_EVENTS } from '@cockpit/protocol';
 
@@ -35,8 +36,6 @@ export class SocketClient {
 
     socket.on('connect_error', () => {
       this.setStatus('reconnecting');
-      // A middleware rejection (server refusing connections) leaves the socket inactive:
-      // socket.io will not retry by itself, so we re-kick it after a pause.
       if (!socket.active) {
         setTimeout(() => {
           if (this.socket === socket && !socket.connected) socket.connect();
@@ -50,7 +49,6 @@ export class SocketClient {
         return;
       }
       this.setStatus('reconnecting');
-      // socket.io does not auto-reconnect after a server-side disconnect; we do.
       if (reason === 'io server disconnect') {
         setTimeout(() => {
           if (this.socket === socket) socket.connect();
@@ -78,12 +76,28 @@ export class SocketClient {
 
   onStatus(cb: (s: SocketStatus) => void): () => void {
     this.statusListeners.add(cb);
+    return () => this.statusListeners.delete(cb);
+  }
+
+  onEvent(event: string, handler: Handler): () => void {
+    let set = this.handlers.get(event);
+    if (!set) {
+      set = new Set();
+      this.handlers.set(event, set);
+    }
+    set.add(handler);
     return () => {
-      this.statusListeners.delete(cb);
+      const current = this.handlers.get(event);
+      if (!current) return;
+      current.delete(handler);
+      if (current.size === 0) this.handlers.delete(event);
     };
   }
 
-  /** Ref-counted: Subscribe is sent on the first handler, Unsubscribe on the last. */
+  emitEvent(event: string, payload?: unknown): void {
+    this.socket?.emit(event, payload);
+  }
+
   subscribe(topic: string, handler: Handler): () => void {
     let set = this.handlers.get(topic);
     if (!set) {
@@ -106,7 +120,7 @@ export class SocketClient {
   private setStatus(s: SocketStatus) {
     if (this.status === s) return;
     this.status = s;
-    for (const l of this.statusListeners) l(s);
+    for (const listener of this.statusListeners) listener(s);
   }
 }
 

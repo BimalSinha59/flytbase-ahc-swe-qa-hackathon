@@ -1,3 +1,4 @@
+
 export const TESTIDS = {
   socketStatus: 'socket-status',
   mapCanvas: 'map-canvas',
@@ -17,6 +18,16 @@ export const TESTIDS = {
   videoPlayer: 'video-player',
   videoState: 'video-state',
   alertToast: 'alert-toast',
+  incidentRoom: 'incident-room',
+  incidentId: 'incident-id',
+  operatorName: 'operator-name',
+  participantCount: 'participant-count',
+  freshness: 'telemetry-freshness',
+  incidentMessages: 'incident-messages',
+  incidentMessageInput: 'incident-message-input',
+  incidentAnnotationInput: 'incident-annotation-input',
+  incidentAnnotations: 'incident-annotations',
+  incidentActivity: 'incident-activity',
 } as const;
 
 export const deviceRowTestId = (id: string) => `device-row-${id}`;

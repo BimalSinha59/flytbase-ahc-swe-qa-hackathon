@@ -1,0 +1,97 @@
+{
+  "suite": "FlytBase Independent QA Agent",
+  "startedAt": "2026-12-11T09:25:13.060Z",
+  "completedAt": "2026-12-11T09:25:39.147Z",
+  "summary": {
+    "passed": 7,
+    "failed": 1,
+    "skipped": 0
+  },
+  "checks": [
+    {
+      "label": "Automated unit and integration suites",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "\n> test\n> npm run test -w backend -w simulator -w frontend -w protocol\n\n\n> @cockpit/backend@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[7m\u001b[36m RUN \u001b[39m\u001b[27m\u001b[22m \u001b[36mv2.1.9 \u001b[39m\u001b[90mD:/downloads/Flytbase/flytbase-ahc-swe-qa-hackathon/backend\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/faults.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 18\u001b[2mms\u001b[22m\u001b[39m\n\u001b[90mstdout\u001b[2m | tests/api.test.ts\u001b[2m > \u001b[22m\u001b[2mhttp\u001b[2m > \u001b[22m\u001b[2mvalidates control bodies and reports 502 when the simulator is unreachable\n\u001b[22m\u001b[39m[backend] POST /api/control/sim from ::ffff:127.0.0.1 ua= ref=-\n\n\u001b[90mstdout\u001b[2m | tests/api.test.ts\u001b[2m > \u001b[22m\u001b[2mhttp\u001b[2m > \u001b[22m\u001b[2mvalidates control bodies and reports 502 when the simulator is unreachable\n\u001b[22m\u001b[39m[backend] POST /api/control/command from ::ffff:127.0.0.1 ua= ref=-\n\n\u001b[90mstdout\u001b[2m | tests/api.test.ts\u001b[2m > \u001b[22m\u001b[2mhttp\u001b[2m > \u001b[22m\u001b[2mvalidates control bodies and reports 502 when the simulator is unreachable\n\u001b[22m\u001b[39m[backend] POST /api/control/command from ::ffff:127.0.0.1 ua= ref=-\n\n \u001b[32m✓\u001b[39m tests/api.test.ts \u001b[2m(\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 269\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[90m (9)\u001b[39m\n\u001b[2m   Start at \u001b[22m 14:55:15\n\u001b[2m   Duration \u001b[22m 2.10s\u001b[2m (transform 340ms, setup 0ms, collect 1.21s, tests 288ms, environment 1ms, prepare 560ms)\u001b[22m\n\n\n> @cockpit/simulator@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[7m\u001b[36m RUN \u001b[39m\u001b[27m\u001b[22m \u001b[36mv2.1.9 \u001b[39m\u001b[90mD:/downloads/Flytbase/flytbase-ahc-swe-qa-hackathon/simulator\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/drone.test.ts \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 13\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m tests/world.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 18\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m13 passed\u001b[39m\u001b[22m\u001b[90m (13)\u001b[39m\n\u001b[2m   Start at \u001b[22m 14:55:18\n\u001b[2m   Duration \u001b[22m 816ms\u001b[2m (transform 254ms, setup 0ms, collect 322ms, tests 31ms, environment 1ms, prepare 566ms)\u001b[22m\n\n\n> @cockpit/frontend@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[7m\u001b[36m RUN \u001b[39m\u001b[27m\u001b[22m \u001b[36mv2.1.9 \u001b[39m\u001b[90mD:/downloads/Flytbase/flytbase-ahc-swe-qa-hackathon/frontend\u001b[39m\n\n \u001b[32m✓\u001b[39m src/socket/socket-client.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 13\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m src/store/telemetry.store.test.ts \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 26\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m12 passed\u001b[39m\u001b[22m\u001b[90m (12)\u001b[39m\n\u001b[2m   Start at \u001b[22m 14:55:20\n\u001b[2m   Duration \u001b[22m 2.20s\u001b[2m (transform 131ms, setup 506ms, collect 138ms, tests 39ms, environment 2.56s, prepare 390ms)\u001b[22m\n\n\n> @cockpit/protocol@0.1.0 test\n> vitest run\n\n\n\u001b[1m\u001b[7m\u001b[36m RUN \u001b[39m\u001b[27m\u001b[22m \u001b[36mv2.1.9 \u001b[39m\u001b[90mD:/downloads/Flytbase/flytbase-ahc-swe-qa-hackathon/protocol\u001b[39m\n\n \u001b[32m✓\u001b[39m tests/topic.test.ts \u001b[2m(\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 3\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m1 passed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m2 passed\u001b[39m\u001b[22m\u001b[90m (2)\u001b[39m\n\u001b[2m   Start at \u001b[22m 14:55:23\n\u001b[2m   Duration \u001b[22m 694ms\u001b[2m (transform 74ms, setup 0ms, collect 74ms, tests 3ms, environment 0ms, prepare 261ms)\u001b[22m\n\n"
+    },
+    {
+      "label": "TypeScript strict type checks",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "\n> typecheck\n> npm run typecheck -w backend -w simulator -w frontend -w protocol\n\n\n> @cockpit/backend@0.1.0 typecheck\n> tsc --noEmit\n\n\n> @cockpit/simulator@0.1.0 typecheck\n> tsc --noEmit\n\n\n> @cockpit/frontend@0.1.0 typecheck\n> tsc --noEmit\n\n\n> @cockpit/protocol@0.1.0 typecheck\n> tsc --noEmit\n\n"
+    },
+    {
+      "label": "Production frontend build",
+      "status": "PASS",
+      "exitCode": 0,
+      "output": "\n> @cockpit/frontend@0.1.0 build\n> tsc --noEmit && vite build\n\n\u001b[36mvite v5.4.21 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 84 modules transformed.\nrendering chunks...\ncomputing gzip size...\n\u001b[2mdist/\u001b[22m\u001b[32mindex.html                     \u001b[39m\u001b[1m\u001b[2m  0.75 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  0.44 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/index-CDCHmneA.css      \u001b[39m\u001b[1m\u001b[2m  9.59 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  2.52 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[35massets/CesiumMap-CGNOqgEs.css  \u001b[39m\u001b[1m\u001b[2m 24.45 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  5.49 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/CesiumMap-Dm26hyHQ.js   \u001b[39m\u001b[1m\u001b[2m  9.35 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  3.71 kB\u001b[22m\n\u001b[2mdist/\u001b[22m\u001b[36massets/index-fN0PzV-D.js       \u001b[39m\u001b[1m\u001b[2m223.81 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 72.24 kB\u001b[22m\n\u001b[32m✓ built in 1.43s\u001b[39m\n"
+    },
+    {
+      "label": "Live backend health",
+      "status": "PASS",
+      "details": {
+        "status": "ok",
+        "simulator": "connected",
+        "video": "up",
+        "uptime": 38
+      }
+    },
+    {
+      "label": "Live simulator device availability",
+      "status": "PASS",
+      "details": {
+        "count": 4,
+        "devices": [
+          "dock-1",
+          "dock-2",
+          "dock-3",
+          "dock-4",
+          "drone-1",
+          "drone-2",
+          "drone-3",
+          "drone-4"
+        ]
+      }
+    },
+    {
+      "label": "Live simulator state consistency",
+      "status": "PASS",
+      "details": {
+        "running": true,
+        "snapshotDrones": 4,
+        "apiDrones": 4
+      }
+    },
+    {
+      "label": "Unexpected active fault detection",
+      "status": "PASS",
+      "details": []
+    },
+    {
+      "label": "Incident room multi-user participant integrity",
+      "status": "FAIL",
+      "details": {
+        "snapshotsReceived": 5,
+        "participants": [
+          {
+            "id": "6HUzzJQJQmzfl8_YAAAE",
+            "name": "QA Operator B",
+            "joinedAt": 1796981138177
+          },
+          {
+            "id": "qvTwuCv5wy9dw_RVAAAD",
+            "name": "QA Operator A",
+            "joinedAt": 1796981138257
+          },
+          {
+            "id": "6HUzzJQJQmzfl8_YAAAE",
+            "name": "QA Operator B",
+            "joinedAt": 1796981138177
+          }
+        ],
+        "duplicateParticipantIds": true,
+        "bothOperatorsPresent": true
+      }
+    }
+  ]
+}
